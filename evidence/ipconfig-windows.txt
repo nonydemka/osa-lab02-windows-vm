@@ -1,0 +1,46 @@
+# osarch-win11 addresses
+# DESKTOP-3CKTF0G, 12.12.2026 21:54:55 guest time
+
+PS> Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, OSArchitecture | Format-List
+
+
+Caption        : Microsoft Windows 11 Enterprise Evaluation
+Version        : 10.0.26300
+BuildNumber    : 26300
+OSArchitecture : 64-bit
+
+PS> ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-3CKTF0G
+   Primary Dns Suffix  . . . . . . . : 
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : 
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-78-AD-E1
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::7844:9e6c:6b1a:fdf%5(Preferred) 
+   IPv4 Address. . . . . . . . . . . : 10.0.50.20(Preferred) 
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Saturday, December 12, 2026 9:48:58 PM
+   Lease Expires . . . . . . . . . . : Saturday, December 12, 2026 10:03:57 PM
+   Default Gateway . . . . . . . . . : 10.0.50.1
+   DHCP Server . . . . . . . . . . . : 10.0.50.2
+   DHCPv6 IAID . . . . . . . . . . . : 84410407
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-AF-E1-5B-08-00-27-78-AD-E1
+   DNS Servers . . . . . . . . . . . : 192.168.0.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+PS> Get-NetConnectionProfile | Select-Object InterfaceAlias, NetworkCategory, IPv4Connectivity | Format-Table -AutoSize
+
+InterfaceAlias NetworkCategory IPv4Connectivity
+-------------- --------------- ----------------
+Ethernet                Public         Internet
+

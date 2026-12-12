@@ -1,0 +1,14 @@
+# Guest view of memory
+# DESKTOP-3CKTF0G, 12.12.2026 21:55:09 guest time
+
+PS> Get-CimInstance Win32_ComputerSystem | Select-Object @{n="TotalGiB";e={[math]::Round($_.TotalPhysicalMemory/1GB,2)}}, NumberOfLogicalProcessors | Format-List
+
+
+TotalGiB                  : 6.67
+NumberOfLogicalProcessors : 4
+
+PS> Get-CimInstance Win32_OperatingSystem | Select-Object @{n="FreeGiB";e={[math]::Round($_.FreePhysicalMemory/1MB,2)}} | Format-List
+
+
+FreeGiB : 3.53
+

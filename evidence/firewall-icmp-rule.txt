@@ -1,0 +1,51 @@
+# Windows Defender Firewall: allow inbound ICMPv4 echo from the lab subnet only, firewall stays ON
+# DESKTOP-3CKTF0G, 12.12.2026 21:55:02 guest time
+
+PS> Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction -AutoSize
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True        NotConfigured
+Private    True        NotConfigured
+Public     True        NotConfigured
+
+PS> Get-NetFirewallRule -DisplayName "*ICMPv4*" | Where-Object Direction -eq Inbound | Format-Table DisplayName, Enabled, Profile, Action -AutoSize
+
+DisplayName                                                                Enabled         Profile Action
+-----------                                                                -------         ------- ------
+Core Networking - Destination Unreachable Fragmentation Needed (ICMPv4-In)    True             Any  Allow
+Virtual Machine Monitoring (Echo Request - ICMPv4-In)                        False             Any  Allow
+Core Networking Diagnostics - ICMP Echo Request (ICMPv4-In)                  False          Domain  Allow
+Core Networking Diagnostics - ICMP Echo Request (ICMPv4-In)                  False Private, Public  Allow
+File and Printer Sharing (Echo Request - ICMPv4-In)                          False Private, Public  Allow
+File and Printer Sharing (Restrictive) (Echo Request - ICMPv4-In)            False             Any  Allow
+File and Printer Sharing (Echo Request - ICMPv4-In)                          False          Domain  Allow
+
+PS> New-NetFirewallRule -DisplayName "OSArch lab2: allow ICMPv4 echo from 10.0.50.0/24" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow -RemoteAddress 10.0.50.0/24 -Profile Any | Format-List DisplayName, Enabled, Direction, Action, Profile
+
+
+DisplayName : OSArch lab2: allow ICMPv4 echo from 10.0.50.0/24
+Enabled     : True
+Direction   : Inbound
+Action      : Allow
+Profile     : Any
+
+PS> Get-NetFirewallRule -DisplayName "OSArch lab2*" | Get-NetFirewallAddressFilter | Format-List RemoteAddress
+
+
+RemoteAddress : 10.0.50.0/255.255.255.0
+
+PS> Get-NetFirewallRule -DisplayName "OSArch lab2*" | Get-NetFirewallPortFilter | Format-List Protocol, IcmpType
+
+
+Protocol : ICMPv4
+IcmpType : 8
+
+PS> Get-NetFirewallProfile | Format-Table Name, Enabled, DefaultInboundAction -AutoSize
+
+Name    Enabled DefaultInboundAction
+----    ------- --------------------
+Domain     True        NotConfigured
+Private    True        NotConfigured
+Public     True        NotConfigured
+

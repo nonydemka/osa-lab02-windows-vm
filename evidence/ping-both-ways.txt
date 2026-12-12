@@ -1,0 +1,59 @@
+# Part 1 -- Linux -> Windows BEFORE the firewall rule (expected to fail)
+# osarch-ubuntu over ssh, 12.12.2026 21:51 host time
+
+$ ping -c 4 -W 2 10.0.50.20
+PING 10.0.50.20 (10.0.50.20) 56(84) bytes of data.
+
+--- 10.0.50.20 ping statistics ---
+4 packets transmitted, 0 received, 100% packet loss, time 3079ms
+
+
+$ ip neigh show 10.0.50.20
+10.0.50.20 dev enp0s3 lladdr 08:00:27:78:ad:e1 REACHABLE 
+
+$ ping -c 2 10.0.50.1
+PING 10.0.50.1 (10.0.50.1) 56(84) bytes of data.
+64 bytes from 10.0.50.1: icmp_seq=1 ttl=255 time=0.367 ms
+64 bytes from 10.0.50.1: icmp_seq=2 ttl=255 time=0.273 ms
+
+--- 10.0.50.1 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 0.273/0.320/0.367/0.047 ms
+
+
+# Part 2 -- Windows -> Linux (no rule needed on Ubuntu: it answers ICMP echo by default)
+# DESKTOP-3CKTF0G, 12.12.2026 21:54:59 guest time
+
+PS> ping -n 4 10.0.50.10
+
+Pinging 10.0.50.10 with 32 bytes of data:
+Reply from 10.0.50.10: bytes=32 time<1ms TTL=64
+Reply from 10.0.50.10: bytes=32 time<1ms TTL=64
+Reply from 10.0.50.10: bytes=32 time<1ms TTL=64
+Reply from 10.0.50.10: bytes=32 time<1ms TTL=64
+
+Ping statistics for 10.0.50.10:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+PS> arp -a 10.0.50.10
+
+Interface: 10.0.50.20 --- 0x5
+  Internet Address      Physical Address      Type
+  10.0.50.10            08-00-27-c1-a1-ea     dynamic
+
+
+# Part 3 -- Linux -> Windows AFTER the firewall rule
+# osarch-ubuntu over ssh, 12.12.2026 21:55 host time
+
+$ ping -c 4 10.0.50.20
+PING 10.0.50.20 (10.0.50.20) 56(84) bytes of data.
+64 bytes from 10.0.50.20: icmp_seq=1 ttl=128 time=0.604 ms
+64 bytes from 10.0.50.20: icmp_seq=2 ttl=128 time=1.24 ms
+64 bytes from 10.0.50.20: icmp_seq=3 ttl=128 time=0.955 ms
+64 bytes from 10.0.50.20: icmp_seq=4 ttl=128 time=1.06 ms
+
+--- 10.0.50.20 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3006ms
+rtt min/avg/max/mdev = 0.604/0.964/1.244/0.232 ms
