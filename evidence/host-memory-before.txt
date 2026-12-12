@@ -1,4 +1,4 @@
-# BEFORE overcommit: both guests running -- host AZAMAT, 12.12.2026 21:52:05
+# BEFORE overcommit: both guests running -- host laptop, 12.12.2026 21:52:05
 # Get-Counter names are localised (ru-RU) on this host, so the same counters are read through CIM.
 
 PS> & VBoxManage list runningvms; showvminfo <vm> --machinereadable | memory=, cpus=

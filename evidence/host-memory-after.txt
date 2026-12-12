@@ -1,4 +1,4 @@
-# AFTER overcommit: Ubuntu 8 GiB + Windows 10 GiB = 18 GiB on a 15.3 GiB host, ~2 min after start -- host AZAMAT, 12.12.2026 22:00:38
+# AFTER overcommit: Ubuntu 8 GiB + Windows 10 GiB = 18 GiB on a 15.3 GiB host, ~2 min after start -- host laptop, 12.12.2026 22:00:38
 # Get-Counter names are localised (ru-RU) on this host, so the same counters are read through CIM.
 
 PS> & VBoxManage list runningvms; showvminfo <vm> --machinereadable | memory=, cpus=

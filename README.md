@@ -1,7 +1,7 @@
 # Lab 2 -- A Windows guest, and a network between them
 
 Pair: <Surname> / <Partner>  Driver first half: <Surname>
-Machine: AZAMAT, guests `osarch-ubuntu` + `osarch-win11` (Windows 11 Enterprise Evaluation)
+Machine: host laptop (HP OMEN 16), guests `osarch-ubuntu` + `osarch-win11` (Windows 11 Enterprise Evaluation)
 Date: 12.12.2026
 
 ## What I did
@@ -156,7 +156,7 @@ Date: 12.12.2026
 ## Result
 
 ```
-  host AZAMAT (Windows 11, 15.3 GiB)
+  host laptop (Windows 11, 15.3 GiB)  
   +--------------------------------------------------------------+
   |  VirtualBox NAT Network "osarch-net"  10.0.50.0/24, DHCP on  |
   |                                                              |

@@ -1,4 +1,4 @@
-# osarch-ubuntu, collected over ssh -p 2222 from host AZAMAT, 12.12.2026 21:51 host time
+# osarch-ubuntu, collected over ssh -p 2222 from host laptop, 12.12.2026 21:51 host time
 
 $ hostname
 osarch-ubuntu
