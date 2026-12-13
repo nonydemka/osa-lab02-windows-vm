@@ -2,7 +2,6 @@
 
 Pair: <Surname> / <Partner>  Driver first half: <Surname>
 Machine: host laptop (HP OMEN 16), guests `osarch-ubuntu` + `osarch-win11` (Windows 11 Enterprise Evaluation)
-Date: 12.12.2026
 
 ## What I did
 
